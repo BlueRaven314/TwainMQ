@@ -4,6 +4,8 @@ import json
 import random
 import shutil
 
+from twainmq.maintenance import SimpleCleaner
+
 from .consumer_groups import CONSUMER_GROUP_MESSAGE_CLASSES
 from .consumer import TwainMQConsumer
 from .producer import TwainMQProducer
@@ -232,6 +234,12 @@ class Twain:
         if start_from is None:
             start_from = "start"
         return TwainMQConsumer(self, topic_name, start_from, group)
+
+    def cleaner(self, topic_name: str, delete_after_days):
+        """
+        Creates a SimpleCleaner instance that will delete old topic files once they are past a certain age
+        """
+        return SimpleCleaner(self, topic_name, delete_after_days)
 
     def _topic_path(self, topic_name: str) -> Path:
         return self.root_dir / topic_name

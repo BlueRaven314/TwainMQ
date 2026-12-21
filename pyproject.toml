@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "twainmq"
-version = "0.3.2"
+version = "0.4.0"
 description = "A file-based message queue. Kafka‑inspired. Twain‑simple."
 
 authors = [
-    { name = "Mike Crowe", email = "you@example.com" }
+    { name = "Mike Crowe", email = "twainmq@cantab.net" }
 ]
 
 readme = "README.md"
